@@ -3,6 +3,11 @@
     <!-- <param name="/use_sim_time" value="true" /> -->
 
     <arg name = "model_xacro" default = "$(find scout_gazebo)/urdf/base.xacro" />
+    <arg name = "world" default = "lab.world" />
+    <arg name = "spawn_x" default = "0.0" />
+    <arg name = "spawn_y" default = "0.0" />
+    <arg name = "spawn_z" default = "0.1" />
+    <arg name = "spawn_yaw" default = "0.0" />
     <!-- 将 Urdf 文件的内容加载到参数服务器 -->
     <param name="robot_description" command="$(find xacro)/xacro $(arg model_xacro)" />
     <!-- Launch  the joint state publisher -->
@@ -15,8 +20,8 @@
     
     <!-- 在 gazebo 中启动一个环境 -->
     <include file="$(find gazebo_ros)/launch/empty_world.launch"> 
-        <arg name="world_name" value="$(find scout_gazebo)/worlds/lab.world" /> 
+        <arg name="world_name" value="$(find scout_gazebo)/worlds/$(arg world)" />
     </include>
     <!-- 在 gazebo 中加载机器人模型  -->
-    <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model scout -param robot_description"  />  
+    <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model scout -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z) -Y $(arg spawn_yaw) -param robot_description"  />  
 </launch>

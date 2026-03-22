@@ -1,0 +1,18 @@
+<launch>
+  <arg name="odom_topic" default="/odom" />
+  <arg name="cmd_vel_topic" default="/cmd_vel" />
+  <arg name="linear_speed" default="0.8" />
+  <arg name="lookahead" default="2.4" />
+  <arg name="max_angular_speed" default="0.9" />
+
+  <node pkg="scout_gazebo"
+        type="follow_tunnel_centerline.py"
+        name="follow_tunnel_centerline"
+        output="screen">
+    <param name="odom_topic" value="$(arg odom_topic)" />
+    <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)" />
+    <param name="linear_speed" value="$(arg linear_speed)" />
+    <param name="lookahead" value="$(arg lookahead)" />
+    <param name="max_angular_speed" value="$(arg max_angular_speed)" />
+  </node>
+</launch>

@@ -18,7 +18,7 @@ class TunnelCenterlineFollower:
             [-10.0, 0.0],
             [14.0, 0.0],
             [18.658742812, 17.386664873],
-            [98.658742812, 17.386664873],
+            [118.658742812, 17.386664873],
         ]
 
         raw_waypoints = rospy.get_param("~waypoints", default_waypoints)

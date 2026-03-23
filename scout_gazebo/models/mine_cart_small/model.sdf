@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="mine_cart_small">
+    <link name="body">
+      <pose>0 0 0.39 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>1.95 1.08 0.72</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="bucket">
+        <pose>0 0 0.17 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.55 0.88 0.36</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/BuildingFrame</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="front_wall">
+        <pose>0.75 0 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.88 0.50</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/DarkGrey</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="rear_wall">
+        <pose>-0.75 0 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.88 0.50</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/DarkGrey</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="left_wall">
+        <pose>0 0.41 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.47 0.08 0.50</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/DarkGrey</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="right_wall">
+        <pose>0 -0.41 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.47 0.08 0.50</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/DarkGrey</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="chassis">
+        <pose>0 0 -0.16 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.35 0.62 0.16</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/FlatBlack</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="wheel_fl">
+        <pose>0.55 0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/FlatBlack</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="wheel_fr">
+        <pose>0.55 -0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/FlatBlack</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="wheel_rl">
+        <pose>-0.55 0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/FlatBlack</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="wheel_rr">
+        <pose>-0.55 -0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/FlatBlack</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="hazard_left">
+        <pose>0 0.46 0.38 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.25 0.03 0.10</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/ZincYellow</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="hazard_right">
+        <pose>0 -0.46 0.38 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.25 0.03 0.10</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/ZincYellow</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

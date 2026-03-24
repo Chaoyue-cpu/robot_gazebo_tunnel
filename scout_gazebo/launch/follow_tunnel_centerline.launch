@@ -2,8 +2,14 @@
   <arg name="odom_topic" default="/odom" />
   <arg name="cmd_vel_topic" default="/cmd_vel" />
   <arg name="linear_speed" default="0.8" />
+  <arg name="min_linear_speed" default="0.18" />
   <arg name="lookahead" default="2.4" />
+  <arg name="slowdown_distance" default="5.0" />
   <arg name="max_angular_speed" default="0.9" />
+  <arg name="curvature_speed_gain" default="1.4" />
+  <arg name="cross_track_speed_gain" default="0.9" />
+  <arg name="accel_limit" default="0.55" />
+  <arg name="decel_limit" default="0.9" />
 
   <node pkg="scout_gazebo"
         type="follow_tunnel_centerline.py"
@@ -12,7 +18,13 @@
     <param name="odom_topic" value="$(arg odom_topic)" />
     <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)" />
     <param name="linear_speed" value="$(arg linear_speed)" />
+    <param name="min_linear_speed" value="$(arg min_linear_speed)" />
     <param name="lookahead" value="$(arg lookahead)" />
+    <param name="slowdown_distance" value="$(arg slowdown_distance)" />
     <param name="max_angular_speed" value="$(arg max_angular_speed)" />
+    <param name="curvature_speed_gain" value="$(arg curvature_speed_gain)" />
+    <param name="cross_track_speed_gain" value="$(arg cross_track_speed_gain)" />
+    <param name="accel_limit" value="$(arg accel_limit)" />
+    <param name="decel_limit" value="$(arg decel_limit)" />
   </node>
 </launch>

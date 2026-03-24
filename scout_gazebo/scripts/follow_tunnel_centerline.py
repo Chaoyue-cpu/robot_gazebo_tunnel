@@ -14,11 +14,17 @@ def clamp(value, low, high):
 
 class TunnelCenterlineFollower:
     def __init__(self):
+        # 默认路径与当前 tunnel_3seg_variant.world 里的三段中轴线一致：
+        # 1. 第一段直道：x = -10 -> 14, y = 0
+        # 2. 第二段转弯后的斜直段终点： (18.658742812, 17.386664873)
+        # 3. 第三段最长直道：x = 18.658742812 -> 248.658742812, y = 17.386664873
+        #
+        # 如果后面 world 继续变化，仍然可以通过 ~waypoints 参数覆盖这里的默认值。
         default_waypoints = [
             [-10.0, 0.0],
             [14.0, 0.0],
             [18.658742812, 17.386664873],
-            [118.658742812, 17.386664873],
+            [248.658742812, 17.386664873],
         ]
 
         raw_waypoints = rospy.get_param("~waypoints", default_waypoints)
@@ -30,18 +36,24 @@ class TunnelCenterlineFollower:
         self.cmd_vel_topic = rospy.get_param("~cmd_vel_topic", "/cmd_vel")
         self.control_rate = float(rospy.get_param("~control_rate", 20.0))
         self.lookahead = float(rospy.get_param("~lookahead", 2.4))
-        self.linear_speed = float(rospy.get_param("~linear_speed", 0.8))
+        self.cruise_speed = float(rospy.get_param("~linear_speed", 0.8))
         self.min_linear_speed = float(rospy.get_param("~min_linear_speed", 0.18))
         self.max_angular_speed = float(rospy.get_param("~max_angular_speed", 0.9))
         self.heading_gain = float(rospy.get_param("~heading_gain", 1.4))
         self.goal_tolerance = float(rospy.get_param("~goal_tolerance", 0.4))
         self.slowdown_distance = float(rospy.get_param("~slowdown_distance", 4.0))
         self.rotate_in_place_angle = float(rospy.get_param("~rotate_in_place_angle", 1.0))
+        self.curvature_speed_gain = float(rospy.get_param("~curvature_speed_gain", 1.4))
+        self.cross_track_speed_gain = float(rospy.get_param("~cross_track_speed_gain", 0.9))
+        self.accel_limit = float(rospy.get_param("~accel_limit", 0.55))
+        self.decel_limit = float(rospy.get_param("~decel_limit", 0.90))
 
         self.cmd_pub = rospy.Publisher(self.cmd_vel_topic, Twist, queue_size=1)
         self.odom_sub = rospy.Subscriber(self.odom_topic, Odometry, self.odom_callback, queue_size=1)
 
         self.current_pose = None
+        self.current_linear_cmd = 0.0
+        self.control_dt = 1.0 / max(self.control_rate, 1e-3)
         self.progress_s = 0.0
         self.total_length, self.segment_lengths = self.build_path_cache()
 
@@ -113,6 +125,7 @@ class TunnelCenterlineFollower:
         return self.waypoints[-1]
 
     def stop_robot(self):
+        self.current_linear_cmd = 0.0
         self.cmd_pub.publish(Twist())
 
     def publish_command(self, linear_x, angular_z):
@@ -152,19 +165,40 @@ class TunnelCenterlineFollower:
             local_y = -math.sin(yaw) * dx + math.cos(yaw) * dy
             lookahead_distance = max(math.hypot(local_x, local_y), 0.25)
             heading_error = math.atan2(local_y, max(local_x, 0.05))
+            curvature = 2.0 * local_y / max(lookahead_distance * lookahead_distance, 0.20)
 
             if abs(heading_error) > self.rotate_in_place_angle:
-                linear_x = 0.0
+                target_linear_x = 0.0
             else:
                 heading_scale = max(0.25, 1.0 - abs(heading_error) / self.rotate_in_place_angle)
                 slowdown_scale = 1.0
                 if remaining_distance < self.slowdown_distance:
                     slowdown_scale = max(0.15, remaining_distance / self.slowdown_distance)
-                linear_x = self.linear_speed * heading_scale * slowdown_scale
+                curvature_scale = 1.0 / (1.0 + self.curvature_speed_gain * abs(curvature))
+                cross_track_scale = 1.0 / (1.0 + self.cross_track_speed_gain * max(cross_track_error, 0.0))
+                target_linear_x = (
+                    self.cruise_speed
+                    * heading_scale
+                    * slowdown_scale
+                    * curvature_scale
+                    * cross_track_scale
+                )
                 if remaining_distance > self.goal_tolerance:
-                    linear_x = max(self.min_linear_speed, linear_x)
+                    target_linear_x = max(self.min_linear_speed, target_linear_x)
 
-            curvature = 2.0 * local_y / max(lookahead_distance * lookahead_distance, 0.20)
+            target_linear_x = clamp(target_linear_x, 0.0, self.cruise_speed)
+            if target_linear_x >= self.current_linear_cmd:
+                self.current_linear_cmd = min(
+                    target_linear_x,
+                    self.current_linear_cmd + self.accel_limit * self.control_dt,
+                )
+            else:
+                self.current_linear_cmd = max(
+                    target_linear_x,
+                    self.current_linear_cmd - self.decel_limit * self.control_dt,
+                )
+            linear_x = self.current_linear_cmd
+
             angular_z = linear_x * curvature + self.heading_gain * heading_error
             angular_z = clamp(angular_z, -self.max_angular_speed, self.max_angular_speed)
 
@@ -172,12 +206,13 @@ class TunnelCenterlineFollower:
 
             rospy.loginfo_throttle(
                 1.0,
-                "progress=%.2f/%.2f m, target=(%.2f, %.2f), cross_track=%.2f m",
+                "progress=%.2f/%.2f m, target=(%.2f, %.2f), cross_track=%.2f m, v=%.2f m/s",
                 self.progress_s,
                 self.total_length,
                 target_x,
                 target_y,
                 cross_track_error,
+                linear_x,
             )
             rate.sleep()
 

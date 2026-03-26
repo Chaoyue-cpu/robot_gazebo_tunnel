@@ -47,6 +47,13 @@ class TunnelCenterlineFollower:
         self.cross_track_speed_gain = float(rospy.get_param("~cross_track_speed_gain", 0.9))
         self.accel_limit = float(rospy.get_param("~accel_limit", 0.55))
         self.decel_limit = float(rospy.get_param("~decel_limit", 0.90))
+        self.speed_variation_amp = float(rospy.get_param("~speed_variation_amp", 0.22))
+        self.speed_variation_period = float(rospy.get_param("~speed_variation_period", 28.0))
+        self.speed_variation_phase = float(rospy.get_param("~speed_variation_phase", 0.35))
+        self.speed_burst_amp = float(rospy.get_param("~speed_burst_amp", 0.10))
+        self.speed_burst_period = float(rospy.get_param("~speed_burst_period", 9.0))
+        self.segment_transition_slowdown = float(rospy.get_param("~segment_transition_slowdown", 0.20))
+        self.segment_transition_window = float(rospy.get_param("~segment_transition_window", 6.0))
 
         self.cmd_pub = rospy.Publisher(self.cmd_vel_topic, Twist, queue_size=1)
         self.odom_sub = rospy.Subscriber(self.odom_topic, Odometry, self.odom_callback, queue_size=1)
@@ -124,6 +131,33 @@ class TunnelCenterlineFollower:
 
         return self.waypoints[-1]
 
+    def distance_to_nearest_segment_transition(self, s_value):
+        traversed = 0.0
+        best = float("inf")
+        for segment_length in self.segment_lengths[:-1]:
+            traversed += segment_length
+            best = min(best, abs(s_value - traversed))
+        return best
+
+    def compute_speed_profile_scale(self, progress_s, remaining_distance):
+        slow_wave = math.sin((2.0 * math.pi / max(self.speed_variation_period, 1e-3)) * progress_s + self.speed_variation_phase)
+        burst_wave = math.sin((2.0 * math.pi / max(self.speed_burst_period, 1e-3)) * progress_s)
+        variation_scale = 1.0 + self.speed_variation_amp * slow_wave + self.speed_burst_amp * burst_wave
+        variation_scale = clamp(variation_scale, 0.55, 1.20)
+
+        transition_dist = self.distance_to_nearest_segment_transition(progress_s)
+        if transition_dist < self.segment_transition_window:
+            ratio = transition_dist / max(self.segment_transition_window, 1e-3)
+            transition_scale = 1.0 - self.segment_transition_slowdown * (1.0 - ratio)
+        else:
+            transition_scale = 1.0
+
+        end_scale = 1.0
+        if remaining_distance < self.slowdown_distance:
+            end_scale = max(0.15, remaining_distance / self.slowdown_distance)
+
+        return clamp(variation_scale * transition_scale * end_scale, 0.15, 1.20)
+
     def stop_robot(self):
         self.current_linear_cmd = 0.0
         self.cmd_pub.publish(Twist())
@@ -171,15 +205,13 @@ class TunnelCenterlineFollower:
                 target_linear_x = 0.0
             else:
                 heading_scale = max(0.25, 1.0 - abs(heading_error) / self.rotate_in_place_angle)
-                slowdown_scale = 1.0
-                if remaining_distance < self.slowdown_distance:
-                    slowdown_scale = max(0.15, remaining_distance / self.slowdown_distance)
+                speed_profile_scale = self.compute_speed_profile_scale(self.progress_s, remaining_distance)
                 curvature_scale = 1.0 / (1.0 + self.curvature_speed_gain * abs(curvature))
                 cross_track_scale = 1.0 / (1.0 + self.cross_track_speed_gain * max(cross_track_error, 0.0))
                 target_linear_x = (
                     self.cruise_speed
                     * heading_scale
-                    * slowdown_scale
+                    * speed_profile_scale
                     * curvature_scale
                     * cross_track_scale
                 )

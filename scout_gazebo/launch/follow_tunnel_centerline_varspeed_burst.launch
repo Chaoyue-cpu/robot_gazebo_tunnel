@@ -1,0 +1,48 @@
+<launch>
+  <arg name="odom_topic" default="/odom" />
+  <arg name="cmd_vel_topic" default="/cmd_vel" />
+  <arg name="linear_speed" default="0.90" />
+  <arg name="max_linear_speed" default="1.42" />
+  <arg name="min_linear_speed" default="0.18" />
+  <arg name="lookahead" default="2.6" />
+  <arg name="slowdown_distance" default="5.5" />
+  <arg name="max_angular_speed" default="1.05" />
+  <arg name="curvature_speed_gain" default="1.15" />
+  <arg name="cross_track_speed_gain" default="0.75" />
+  <arg name="accel_limit" default="0.95" />
+  <arg name="decel_limit" default="1.25" />
+
+  <node pkg="scout_gazebo"
+        type="follow_tunnel_centerline_varspeed_burst.py"
+        name="follow_tunnel_centerline_varspeed_burst"
+        output="screen">
+    <param name="odom_topic" value="$(arg odom_topic)" />
+    <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)" />
+    <param name="linear_speed" value="$(arg linear_speed)" />
+    <param name="max_linear_speed" value="$(arg max_linear_speed)" />
+    <param name="min_linear_speed" value="$(arg min_linear_speed)" />
+    <param name="lookahead" value="$(arg lookahead)" />
+    <param name="slowdown_distance" value="$(arg slowdown_distance)" />
+    <param name="max_angular_speed" value="$(arg max_angular_speed)" />
+    <param name="curvature_speed_gain" value="$(arg curvature_speed_gain)" />
+    <param name="cross_track_speed_gain" value="$(arg cross_track_speed_gain)" />
+    <param name="accel_limit" value="$(arg accel_limit)" />
+    <param name="decel_limit" value="$(arg decel_limit)" />
+    <param name="burst_cycle_period" value="11.5" />
+    <param name="burst_rise_ratio" value="0.22" />
+    <param name="burst_hold_ratio" value="0.30" />
+    <param name="burst_fall_ratio" value="0.28" />
+    <param name="burst_low_scale" value="0.58" />
+    <param name="burst_high_scale" value="1.34" />
+    <param name="straight_osc_amp" value="0.14" />
+    <param name="straight_osc_period" value="5.8" />
+    <param name="progress_tri_amp" value="0.12" />
+    <param name="progress_tri_period" value="34.0" />
+    <rosparam param="waypoints">
+      [[-10.0, 0.0],
+       [14.0, 0.0],
+       [18.658742812, 17.386664873],
+       [178.658742812, 17.386664873]]
+    </rosparam>
+  </node>
+</launch>

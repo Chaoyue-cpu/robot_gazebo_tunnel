@@ -1,0 +1,54 @@
+<launch>
+  <arg name="odom_topic" default="/odom" />
+  <arg name="cmd_vel_topic" default="/cmd_vel" />
+  <arg name="linear_speed" default="0.92" />
+  <arg name="max_linear_speed" default="1.50" />
+  <arg name="min_linear_speed" default="0.18" />
+  <arg name="lookahead" default="2.6" />
+  <arg name="slowdown_distance" default="5.5" />
+  <arg name="max_angular_speed" default="1.05" />
+  <arg name="curvature_speed_gain" default="1.15" />
+  <arg name="cross_track_speed_gain" default="0.75" />
+  <arg name="accel_limit" default="1.35" />
+  <arg name="decel_limit" default="1.95" />
+
+  <node pkg="scout_gazebo"
+        type="follow_tunnel_centerline_varspeed_focusburst.py"
+        name="follow_tunnel_centerline_varspeed_focusburst"
+        output="screen">
+    <param name="odom_topic" value="$(arg odom_topic)" />
+    <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)" />
+    <param name="linear_speed" value="$(arg linear_speed)" />
+    <param name="max_linear_speed" value="$(arg max_linear_speed)" />
+    <param name="min_linear_speed" value="$(arg min_linear_speed)" />
+    <param name="lookahead" value="$(arg lookahead)" />
+    <param name="slowdown_distance" value="$(arg slowdown_distance)" />
+    <param name="max_angular_speed" value="$(arg max_angular_speed)" />
+    <param name="curvature_speed_gain" value="$(arg curvature_speed_gain)" />
+    <param name="cross_track_speed_gain" value="$(arg cross_track_speed_gain)" />
+    <param name="accel_limit" value="$(arg accel_limit)" />
+    <param name="decel_limit" value="$(arg decel_limit)" />
+    <param name="focus_start_s" value="30.0" />
+    <param name="focus_end_s" value="126.0" />
+    <param name="focus_speed_high_1" value="1.40" />
+    <param name="focus_speed_low" value="0.30" />
+    <param name="focus_speed_high_2" value="1.50" />
+    <param name="outside_osc_amp" value="0.08" />
+    <param name="outside_osc_period" value="7.0" />
+    <param name="outside_tri_amp" value="0.05" />
+    <param name="outside_tri_period" value="30.0" />
+    <rosparam param="waypoints">
+      [[-10.0, 0.0],
+       [14.0, 0.0],
+       [18.658742812, 17.386664873],
+       [42.000000000, 16.620000000],
+       [55.000000000, 18.180000000],
+       [68.000000000, 16.560000000],
+       [81.000000000, 18.240000000],
+       [94.000000000, 16.720000000],
+       [108.000000000, 17.960000000],
+       [122.000000000, 17.386664873],
+       [178.658742812, 17.386664873]]
+    </rosparam>
+  </node>
+</launch>

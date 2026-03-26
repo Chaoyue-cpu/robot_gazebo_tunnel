@@ -1,0 +1,52 @@
+<launch>
+  <arg name="odom_topic" default="/odom" />
+  <arg name="cmd_vel_topic" default="/cmd_vel" />
+  <arg name="linear_speed" default="0.95" />
+  <arg name="max_linear_speed" default="1.62" />
+  <arg name="min_linear_speed" default="0.18" />
+  <arg name="lookahead" default="2.6" />
+  <arg name="slowdown_distance" default="5.0" />
+  <arg name="max_angular_speed" default="1.0" />
+  <arg name="curvature_speed_gain" default="1.05" />
+  <arg name="cross_track_speed_gain" default="0.70" />
+  <arg name="accel_limit" default="1.00" />
+  <arg name="decel_limit" default="1.35" />
+
+  <node pkg="scout_gazebo"
+        type="follow_tunnel_centerline_varspeed_random.py"
+        name="follow_tunnel_centerline_varspeed_random_variant"
+        output="screen">
+    <param name="odom_topic" value="$(arg odom_topic)" />
+    <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)" />
+    <param name="linear_speed" value="$(arg linear_speed)" />
+    <param name="max_linear_speed" value="$(arg max_linear_speed)" />
+    <param name="min_linear_speed" value="$(arg min_linear_speed)" />
+    <param name="lookahead" value="$(arg lookahead)" />
+    <param name="slowdown_distance" value="$(arg slowdown_distance)" />
+    <param name="max_angular_speed" value="$(arg max_angular_speed)" />
+    <param name="curvature_speed_gain" value="$(arg curvature_speed_gain)" />
+    <param name="cross_track_speed_gain" value="$(arg cross_track_speed_gain)" />
+    <param name="accel_limit" value="$(arg accel_limit)" />
+    <param name="decel_limit" value="$(arg decel_limit)" />
+    <param name="random_seed" value="11" />
+    <param name="anchor_spacing_min" value="4.0" />
+    <param name="anchor_spacing_max" value="12.0" />
+    <param name="long_segment_threshold" value="22.0" />
+    <param name="straight_scale_min" value="0.38" />
+    <param name="straight_scale_max" value="1.72" />
+    <param name="transition_scale_min" value="0.42" />
+    <param name="transition_scale_max" value="0.92" />
+    <param name="time_wave_period" value="5.8" />
+    <param name="time_wave_amp" value="0.08" />
+    <param name="time_pulse_period" value="3.0" />
+    <param name="time_pulse_amp" value="0.10" />
+    <param name="speed_scale_min" value="0.34" />
+    <param name="speed_scale_max" value="1.78" />
+    <rosparam param="waypoints">
+      [[-10.0, 0.0],
+       [14.0, 0.0],
+       [18.658742812, 17.386664873],
+       [268.658742812, 17.386664873]]
+    </rosparam>
+  </node>
+</launch>

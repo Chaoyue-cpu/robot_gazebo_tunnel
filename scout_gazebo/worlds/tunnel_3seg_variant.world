@@ -1674,21 +1674,6 @@
           </material>
         </visual>
       </link>
-      <link name='tool_case_gap_variant_x'>
-        <pose>117.800000000 14.240000000 0.390000000 0.000000000 0.000000000 -0.122173048</pose>
-        <collision name='collision'>
-          <geometry><box><size>0.88 0.50 0.68</size></box></geometry>
-        </collision>
-        <visual name='body'>
-          <geometry><box><size>0.88 0.50 0.68</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/PaintedWall</name></script></material>
-        </visual>
-        <visual name='lid'>
-          <pose>0 0 0.28 0 0 0</pose>
-          <geometry><box><size>0.90 0.52 0.06</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-      </link>
 
       <link name='crate_stack_variant_b'>
         <pose>31.200000000 14.440000000 0.740000000 0.000000000 0.000000000 0.069813170</pose>
@@ -1777,30 +1762,111 @@
         </visual>
       </link>
 
-      <link name='tool_case_variant_g'>
-        <pose>101.600000000 14.520000000 0.390000000 0.000000000 0.000000000 -0.139626340</pose>
-        <collision name='collision'>
-          <geometry><box><size>0.88 0.50 0.68</size></box></geometry>
-        </collision>
+      <link name='f2f_tool_case_o'>
+        <pose>24.400000000 19.380000000 0.380000000 0.000000000 0.000000000 -0.104719755</pose>
+        <collision name='collision'><geometry><box><size>0.82 0.48 0.66</size></box></geometry></collision>
         <visual name='body'>
-          <geometry><box><size>0.88 0.50 0.68</size></box></geometry>
+          <geometry><box><size>0.82 0.48 0.66</size></box></geometry>
           <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/PaintedWall</name></script></material>
         </visual>
       </link>
 
-      <link name='crate_stack_variant_h'>
-        <pose>116.400000000 19.720000000 0.740000000 0.000000000 0.000000000 0.087266463</pose>
-        <collision name='collision'>
-          <geometry><box><size>1.04 0.56 1.46</size></box></geometry>
-        </collision>
-        <visual name='base'>
-          <pose>0 0 -0.32 0 0 0</pose>
-          <geometry><box><size>1.04 0.56 0.74</size></box></geometry>
+      <link name='f2f_drum_pair_p'>
+        <pose>38.200000000 14.920000000 0.300000000 0.000000000 0.000000000 0.087266463</pose>
+        <collision name='collision'><geometry><box><size>0.66 0.42 0.60</size></box></geometry></collision>
+        <visual name='drum_left'>
+          <pose>-0.18 0 0 0 0 0</pose>
+          <geometry><cylinder><radius>0.16</radius><length>0.60</length></cylinder></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Orange</name></script></material>
+        </visual>
+        <visual name='drum_right'>
+          <pose>0.18 0 0 0 0 0</pose>
+          <geometry><cylinder><radius>0.16</radius><length>0.60</length></cylinder></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Blue</name></script></material>
+        </visual>
+      </link>
+
+      <link name='f2f_box_cluster_q'>
+        <pose>52.600000000 15.040000000 0.580000000 0.000000000 0.000000000 -0.052359878</pose>
+        <collision name='collision'><geometry><box><size>1.00 0.54 1.10</size></box></geometry></collision>
+        <visual name='box_a'>
+          <pose>0 0 -0.16 0 0 0</pose>
+          <geometry><box><size>0.78 0.46 0.64</size></box></geometry>
           <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodPallet</name></script></material>
         </visual>
-        <visual name='mid'>
-          <pose>-0.04 0.02 0.16 0 0 0</pose>
-          <geometry><box><size>0.68 0.40 0.34</size></box></geometry>
+        <visual name='box_b'>
+          <pose>0.16 0.08 0.16 0 0 0</pose>
+          <geometry><box><size>0.34 0.22 0.26</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+
+      <link name='f2f_pipe_bundle_r'>
+        <pose>66.400000000 19.460000000 0.240000000 0.000000000 0.000000000 0.122173048</pose>
+        <collision name='collision'><geometry><box><size>1.02 0.24 0.28</size></box></geometry></collision>
+        <visual name='pipe_top'>
+          <pose>0 0.05 0.03 1.570796327 0 0</pose>
+          <geometry><cylinder><radius>0.06</radius><length>0.94</length></cylinder></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
+        </visual>
+        <visual name='pipe_low'>
+          <pose>0 -0.05 -0.03 1.570796327 0 0</pose>
+          <geometry><cylinder><radius>0.06</radius><length>0.94</length></cylinder></geometry>
+          <material>
+            <ambient>0.12 0.24 0.40 1</ambient>
+            <diffuse>0.18 0.30 0.50 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='f2f_rack_s'>
+        <pose>80.200000000 14.860000000 0.560000000 0.000000000 0.000000000 -0.087266463</pose>
+        <collision name='collision'><geometry><box><size>0.94 0.26 1.08</size></box></geometry></collision>
+        <visual name='frame'>
+          <geometry><box><size>0.94 0.26 1.08</size></box></geometry>
+          <material>
+            <ambient>0.24 0.30 0.20 1</ambient>
+            <diffuse>0.32 0.40 0.26 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='f2f_tool_cart_t'>
+        <pose>94.800000000 19.340000000 0.360000000 0.000000000 0.000000000 0.104719755</pose>
+        <collision name='collision'><geometry><box><size>1.00 0.48 0.70</size></box></geometry></collision>
+        <visual name='tray'>
+          <pose>0 0 -0.12 0 0 0</pose>
+          <geometry><box><size>0.96 0.46 0.14</size></box></geometry>
+          <material>
+            <ambient>0.22 0.28 0.34 1</ambient>
+            <diffuse>0.30 0.38 0.46 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='utility_case_variant_o'>
+        <pose>33.600000000 19.560000000 0.380000000 0.000000000 0.000000000 0.122173048</pose>
+        <collision name='collision'><geometry><box><size>0.84 0.48 0.66</size></box></geometry></collision>
+        <visual name='body'>
+          <geometry><box><size>0.84 0.48 0.66</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/PaintedWall</name></script></material>
+        </visual>
+      </link>
+
+      <link name='box_cluster_variant_p'>
+        <pose>61.400000000 14.860000000 0.580000000 0.000000000 0.000000000 -0.087266463</pose>
+        <collision name='collision'><geometry><box><size>1.02 0.54 1.10</size></box></geometry></collision>
+        <visual name='box_a'>
+          <pose>0 0 -0.16 0 0 0</pose>
+          <geometry><box><size>0.78 0.46 0.64</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodPallet</name></script></material>
+        </visual>
+        <visual name='box_b'>
+          <pose>0.16 0.08 0.16 0 0 0</pose>
+          <geometry><box><size>0.34 0.22 0.26</size></box></geometry>
           <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
         </visual>
       </link>
@@ -1907,120 +1973,6 @@
         </visual>
       </link>
 
-      <link name='f2f_tool_case_o'>
-        <pose>24.400000000 19.380000000 0.380000000 0.000000000 0.000000000 -0.104719755</pose>
-        <collision name='collision'><geometry><box><size>0.82 0.48 0.66</size></box></geometry></collision>
-        <visual name='body'>
-          <geometry><box><size>0.82 0.48 0.66</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/PaintedWall</name></script></material>
-        </visual>
-      </link>
-
-      <link name='f2f_drum_pair_p'>
-        <pose>38.200000000 14.920000000 0.300000000 0.000000000 0.000000000 0.087266463</pose>
-        <collision name='collision'><geometry><box><size>0.66 0.42 0.60</size></box></geometry></collision>
-        <visual name='drum_left'>
-          <pose>-0.18 0 0 0 0 0</pose>
-          <geometry><cylinder><radius>0.16</radius><length>0.60</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Orange</name></script></material>
-        </visual>
-        <visual name='drum_right'>
-          <pose>0.18 0 0 0 0 0</pose>
-          <geometry><cylinder><radius>0.16</radius><length>0.60</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Blue</name></script></material>
-        </visual>
-      </link>
-
-      <link name='f2f_box_cluster_q'>
-        <pose>52.600000000 15.040000000 0.580000000 0.000000000 0.000000000 -0.052359878</pose>
-        <collision name='collision'><geometry><box><size>1.00 0.54 1.10</size></box></geometry></collision>
-        <visual name='box_a'>
-          <pose>0 0 -0.16 0 0 0</pose>
-          <geometry><box><size>0.78 0.46 0.64</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodPallet</name></script></material>
-        </visual>
-        <visual name='box_b'>
-          <pose>0.16 0.08 0.16 0 0 0</pose>
-          <geometry><box><size>0.34 0.22 0.26</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
-        </visual>
-      </link>
-
-      <link name='f2f_pipe_bundle_r'>
-        <pose>66.400000000 19.460000000 0.240000000 0.000000000 0.000000000 0.122173048</pose>
-        <collision name='collision'><geometry><box><size>1.02 0.24 0.28</size></box></geometry></collision>
-        <visual name='pipe_top'>
-          <pose>0 0.05 0.03 1.570796327 0 0</pose>
-          <geometry><cylinder><radius>0.06</radius><length>0.94</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='pipe_low'>
-          <pose>0 -0.05 -0.03 1.570796327 0 0</pose>
-          <geometry><cylinder><radius>0.06</radius><length>0.94</length></cylinder></geometry>
-          <material>
-            <ambient>0.12 0.24 0.40 1</ambient>
-            <diffuse>0.18 0.30 0.50 1</diffuse>
-            <specular>0.03 0.03 0.03 1</specular>
-          </material>
-        </visual>
-      </link>
-
-      <link name='f2f_rack_s'>
-        <pose>80.200000000 14.860000000 0.560000000 0.000000000 0.000000000 -0.087266463</pose>
-        <collision name='collision'><geometry><box><size>0.94 0.26 1.08</size></box></geometry></collision>
-        <visual name='frame'>
-          <geometry><box><size>0.94 0.26 1.08</size></box></geometry>
-          <material>
-            <ambient>0.24 0.30 0.20 1</ambient>
-            <diffuse>0.32 0.40 0.26 1</diffuse>
-            <specular>0.03 0.03 0.03 1</specular>
-          </material>
-        </visual>
-      </link>
-
-      <link name='f2f_tool_cart_t'>
-        <pose>94.800000000 19.340000000 0.360000000 0.000000000 0.000000000 0.104719755</pose>
-        <collision name='collision'><geometry><box><size>1.00 0.48 0.70</size></box></geometry></collision>
-        <visual name='tray'>
-          <pose>0 0 -0.12 0 0 0</pose>
-          <geometry><box><size>0.96 0.46 0.14</size></box></geometry>
-          <material>
-            <ambient>0.22 0.28 0.34 1</ambient>
-            <diffuse>0.30 0.38 0.46 1</diffuse>
-            <specular>0.03 0.03 0.03 1</specular>
-          </material>
-        </visual>
-      </link>
-
-      <link name='f2f_crate_stack_u'>
-        <pose>110.400000000 14.960000000 0.720000000 0.000000000 0.000000000 -0.122173048</pose>
-        <collision name='collision'><geometry><box><size>1.00 0.54 1.40</size></box></geometry></collision>
-        <visual name='base'>
-          <pose>0 0 -0.30 0 0 0</pose>
-          <geometry><box><size>1.00 0.54 0.72</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodPallet</name></script></material>
-        </visual>
-        <visual name='mid'>
-          <pose>0.04 0.00 0.16 0 0 0</pose>
-          <geometry><box><size>0.64 0.38 0.32</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
-        </visual>
-      </link>
-
-      <link name='f2f_box_cluster_v'>
-        <pose>126.200000000 15.080000000 0.580000000 0.000000000 0.000000000 0.069813170</pose>
-        <collision name='collision'><geometry><box><size>1.02 0.54 1.10</size></box></geometry></collision>
-        <visual name='box_a'>
-          <pose>0 0 -0.16 0 0 0</pose>
-          <geometry><box><size>0.78 0.46 0.64</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodPallet</name></script></material>
-        </visual>
-        <visual name='box_b'>
-          <pose>-0.16 -0.08 0.16 0 0 0</pose>
-          <geometry><box><size>0.34 0.22 0.26</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
-        </visual>
-      </link>
 
       <link name='f2f_rack_w'>
         <pose>142.200000000 19.180000000 0.560000000 0.000000000 0.000000000 0.122173048</pose>
@@ -2103,29 +2055,6 @@
         </visual>
       </link>
 
-      <link name='utility_case_variant_o'>
-        <pose>33.600000000 19.560000000 0.380000000 0.000000000 0.000000000 0.122173048</pose>
-        <collision name='collision'><geometry><box><size>0.84 0.48 0.66</size></box></geometry></collision>
-        <visual name='body'>
-          <geometry><box><size>0.84 0.48 0.66</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/PaintedWall</name></script></material>
-        </visual>
-      </link>
-
-      <link name='box_cluster_variant_p'>
-        <pose>61.400000000 14.860000000 0.580000000 0.000000000 0.000000000 -0.087266463</pose>
-        <collision name='collision'><geometry><box><size>1.02 0.54 1.10</size></box></geometry></collision>
-        <visual name='box_a'>
-          <pose>0 0 -0.16 0 0 0</pose>
-          <geometry><box><size>0.78 0.46 0.64</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodPallet</name></script></material>
-        </visual>
-        <visual name='box_b'>
-          <pose>0.16 0.08 0.16 0 0 0</pose>
-          <geometry><box><size>0.34 0.22 0.26</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
-        </visual>
-      </link>
 
       <link name='rack_variant_q'>
         <pose>128.800000000 19.460000000 0.560000000 0.000000000 0.000000000 -0.069813170</pose>
@@ -2247,14 +2176,6 @@
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_variant_d</name>
       <pose>230.000000000 19.840000000 0.030000000 0.000000000 0.000000000 -0.087266463</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_f2f_e</name>
-      <pose>102.200000000 19.780000000 0.030000000 0.000000000 0.000000000 0.052359878</pose>
-      <scale>0.66 0.66 0.66</scale>
       <static>true</static>
     </include>
 

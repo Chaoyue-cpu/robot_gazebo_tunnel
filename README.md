@@ -1,66 +1,115 @@
 # robot_gazebo
-Scout2 robot carrying RS16 lidar/IMU/D435 sensors，running LIO-SAM in a room!
 
-# 1. Environment 
+ROS Noetic + Gazebo tunnel simulation workspace for Scout robot lidar mapping and localization experiments.
 
-### Development Environment
+## Overview
 
-* Ubuntu 20.04 + ROS noetic
+This repository contains a multi-stage tunnel scene, Scout simulation assets, and helper scripts for:
 
-### Download and install required function package
+- recording lidar-only ROS bags in Gazebo
+- exporting ground truth aligned to LiDAR timestamps
+- stitching global point cloud maps from bags and poses
+- evaluating frame-to-frame odometry and frame-to-map localization with APE/RPE
 
-* GTSAM 4.1
-* Eigen 3.3.7
-* PCL 1.9
+The current tunnel setup is organized around two main worlds:
 
-more detail on my blog https://blog.csdn.net/weixin_40599145/article/details/126929222
+- `scout_gazebo/worlds/tunnel_3seg.world`
+  Mapping world. Used to build the reference map.
+- `scout_gazebo/worlds/tunnel_3seg_localization.world`
+  Localization world. Used to test robustness after scene changes.
 
-# 2. Compile
+Both worlds now share the same tunnel backbone, with the first side junction and all downstream geometry shifted 30 m deeper into the tunnel. The newly added tunnel sections also contain dense object and vehicle features to improve geometric and semantic richness.
 
-```sh
-$ mkdir -P robot_ws/src
-$ cd robot_ws/src
-$ git clone https://github.com/linzs-online/robot_gazebo.git
-$ cd ..
-$ catkin_make
+## Environment
+
+- Ubuntu 20.04
+- ROS Noetic
+- Gazebo classic
+- PCL 1.9+
+- Eigen 3.3.7+
+- GTSAM 4.1
+
+## Build
+
+```bash
+mkdir -p ~/robot_ws/src
+cd ~/robot_ws/src
+git clone https://github.com/linzs-online/robot_gazebo.git
+cd ~/robot_ws
+catkin_make
+source ~/robot_ws/devel/setup.bash
 ```
 
-# 3. Run
+## Core Worlds
 
-before your launch the demo, you should source the workspace
+### Mapping world
 
-if you used bash
-
-```sh
-$ source ~/robot_ws/devel/setup.bash
+```bash
+roslaunch scout_gazebo scout_gazebo.launch world:=tunnel_3seg.world gazebo_gui:=true joint_state_gui:=false
 ```
 
-if you used zsh
+### Localization world
 
-```sh
-$ source ~/robot_ws/devel/setup.zsh
+```bash
+roslaunch scout_gazebo scout_gazebo.launch world:=tunnel_3seg_localization.world gazebo_gui:=true joint_state_gui:=false
 ```
 
-###  Start the simulation environment
+## Bag Recording
 
-```sh
-$ roslaunch scout_gazebo scout_gazebo.launch
+Record a lidar-only dataset without camera topics and without `/odom` in the raw bag:
+
+```bash
+rosbag record -O <bag_path>.bag \
+  /velodyne_points /tf /tf_static /clock /gazebo/model_states /cmd_vel
 ```
 
-![gazebo](/png/gazebo.png)
+A convenient centerline follower is available for the first junction experiment:
 
-### Start the lio-sam
-
-```sh
-$ roslaunch lio_sam run.launch
+```bash
+roslaunch scout_gazebo follow_tunnel_centerline_varspeed.launch
 ```
 
-![rviz](/png/rviz.png)
+## Ground Truth Export
 
-### Control by keyboard
+Export base pose aligned to LiDAR timestamps:
 
-```sh
-$ rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+```bash
+python3 scout_gazebo/scripts/model_states_to_topic_tum.py \
+  <bag_path>.bag \
+  -o <gt_path>.tum \
+  -m scout \
+  --model-topic /gazebo/model_states \
+  --sample-topic /velodyne_points \
+  --sample-stamp-source header \
+  --match-mode interpolate \
+  --dedup-samples
 ```
 
-![mapping](/png/mapping.png)
+## Global Map Stitching
+
+Build a global point cloud map from a bag and timestamp-aligned TUM poses:
+
+```bash
+python3 scout_gazebo/scripts/stitch_global_map_from_bag_and_tum.py \
+  --bag <bag_path>.bag \
+  --tum <gt_path>.tum \
+  --points-topic /velodyne_points \
+  --timestamp-source header \
+  --output <map_path>.pcd
+```
+
+## Typical Evaluation Flow
+
+1. Record a mapping bag in `tunnel_3seg.world`.
+2. Export GT aligned to LiDAR timestamps.
+3. Stitch the global map and optionally divide it into Autoware map tiles.
+4. Record a localization bag in `tunnel_3seg_localization.world`.
+5. Run frame-to-map localization or frame-to-frame odometry.
+6. Convert estimated poses to TUM and evaluate with `evo_ape` or `evo_rpe`.
+
+## Notes
+
+- For new Gazebo runs, use GUI mode by default when visual inspection matters.
+- The raw recording bag should keep `/gazebo/model_states` for GT extraction.
+- The raw recording bag should not include camera topics when the experiment is LiDAR-only.
+- The localization world is intended for anti-change experiments, while the mapping world remains the reference scene.

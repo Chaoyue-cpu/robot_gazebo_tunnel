@@ -266,6 +266,19 @@
             <specular>0.03 0.03 0.03 1</specular>
           </material>
         </visual>
+        <visual name='seg3_extension_centerline'>
+          <pose>3.658742812 17.386664873 0.0615 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>30.0 0.08 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.82 0.18 1</ambient>
+            <diffuse>0.98 0.84 0.20 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
         <visual name='seg3_centerline'>
           <pose>98.658742812 17.386664873 0.0615 0 0 0</pose>
           <geometry>
@@ -314,12 +327,12 @@
       </link>
 
       <link name='seg2_left_wall'>
-        <pose>13.402922201 12.357155294 1.750000000 0.000000000 0.000000000 1.308996939</pose>
+        <pose>12.483954625 8.927521613 1.750000000 0.000000000 0.000000000 1.308996939</pose>
         <collision name='collision'>
-          <geometry><box><size>18.0 0.55 3.5</size></box></geometry>
+          <geometry><box><size>9.698763885 0.55 3.5</size></box></geometry>
         </collision>
         <visual name='visual'>
-          <geometry><box><size>18.0 0.55 3.5</size></box></geometry>
+          <geometry><box><size>9.698763885 0.55 3.5</size></box></geometry>
           <material>
             <ambient>0.86 0.86 0.82 1</ambient>
             <diffuse>0.90 0.90 0.86 1</diffuse>
@@ -339,6 +352,97 @@
             <ambient>0.86 0.86 0.82 1</ambient>
             <diffuse>0.90 0.90 0.86 1</diffuse>
             <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='seg3_top_wall_extension_prebend'>
+        <pose>2.267962646 21.161664873 1.750000000 0 0 0</pose>
+        <collision name='collision'>
+          <geometry><box><size>27.218439668 0.55 3.5</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>27.218439668 0.55 3.5</size></box></geometry>
+          <material>
+            <ambient>0.86 0.86 0.82 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='seg3_bottom_wall_extension_prebend'>
+        <pose>1.498904921 13.611664873 1.750000000 0 0 0</pose>
+        <collision name='collision'>
+          <geometry><box><size>25.680324217 0.55 3.5</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>25.680324217 0.55 3.5</size></box></geometry>
+          <material>
+            <ambient>0.86 0.86 0.82 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='seg3_extension_floor_prebend'>
+        <pose>3.658742812 17.386664873 0.030000000 0 0 0</pose>
+        <collision name='collision'>
+          <geometry><box><size>30.0 7.0 0.06</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>30.0 7.0 0.06</size></box></geometry>
+          <material>
+            <ambient>0.66 0.67 0.69 1</ambient>
+            <diffuse>0.72 0.73 0.75 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Added geometric cues in the newly extended pre-bend segment. -->
+      <link name='seg3_extension_wall_feat_top_1'>
+        <pose>-3.000000000 20.800000000 1.400000000 0 0 0</pose>
+        <collision name='collision'>
+          <geometry><box><size>1.40 0.12 1.20</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.40 0.12 1.20</size></box></geometry>
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.82 0.82 0.78 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='seg3_extension_wall_feat_bottom_1'>
+        <pose>6.800000000 13.970000000 1.200000000 0 0 0</pose>
+        <collision name='collision'>
+          <geometry><box><size>1.10 0.12 0.90</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.10 0.12 0.90</size></box></geometry>
+          <material>
+            <ambient>0.78 0.78 0.74 1</ambient>
+            <diffuse>0.82 0.82 0.78 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='seg3_extension_ceiling_feat_1'>
+        <pose>1.500000000 17.386664873 3.250000000 0 0 0</pose>
+        <collision name='collision'>
+          <geometry><box><size>1.00 0.35 0.12</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1.00 0.35 0.12</size></box></geometry>
+          <material>
+            <ambient>0.68 0.70 0.74 1</ambient>
+            <diffuse>0.72 0.74 0.78 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
           </material>
         </visual>
       </link>
@@ -429,7 +533,9 @@
             <polyline>
               <point>-10.000000000 3.750000000</point>
               <point>11.122523795 3.750000000</point>
-              <point>15.781266607 21.136664873</point>
+              <point>13.771647664 13.636664873</point>
+              <point>-11.591257188 13.636664873</point>
+              <point>-11.591257188 21.136664873</point>
               <point>178.658742812 21.136664873</point>
               <point>178.658742812 13.636664873</point>
               <point>21.536219017 13.636664873</point>
@@ -444,7 +550,9 @@
             <polyline>
               <point>-10.000000000 3.750000000</point>
               <point>11.122523795 3.750000000</point>
-              <point>15.781266607 21.136664873</point>
+              <point>13.771647664 13.636664873</point>
+              <point>-11.591257188 13.636664873</point>
+              <point>-11.591257188 21.136664873</point>
               <point>178.658742812 21.136664873</point>
               <point>178.658742812 13.636664873</point>
               <point>21.536219017 13.636664873</point>
@@ -453,7 +561,7 @@
               <height>0.25</height>
             </polyline>
           </geometry>
-          <transparency>0.88</transparency>
+          <transparency>0.65</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -486,7 +594,7 @@
         </collision>
         <visual name='visual'>
           <geometry><box><size>7.5 12.0 0.25</size></box></geometry>
-          <transparency>0.88</transparency>
+          <transparency>0.65</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -562,7 +670,7 @@
         </collision>
         <visual name='visual'>
           <geometry><box><size>7.5 12.0 0.25</size></box></geometry>
-          <transparency>0.88</transparency>
+          <transparency>0.65</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -684,7 +792,7 @@
               <height>0.25</height>
             </polyline>
           </geometry>
-          <transparency>0.88</transparency>
+          <transparency>0.65</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -700,7 +808,7 @@
         </collision>
         <visual name='visual'>
           <geometry><box><size>10.65 7.5 0.25</size></box></geometry>
-          <transparency>0.88</transparency>
+          <transparency>0.65</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>

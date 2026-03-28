@@ -21,7 +21,6 @@
     -->
 
 
-
     <include>
       <uri>model://sun</uri>
     </include>
@@ -566,21 +565,6 @@
         </visual>
       </link>
 
-      <link name='seg3_extension_service_rack_c'>
-        <pose>-6.800000000 14.760000000 1.150000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='collision'>
-          <geometry><box><size>1.20 0.68 2.30</size></box></geometry>
-        </collision>
-        <visual name='visual'>
-          <geometry><box><size>1.20 0.68 2.30</size></box></geometry>
-          <material>
-            <ambient>0.24 0.34 0.40 1</ambient>
-            <diffuse>0.31 0.43 0.50 1</diffuse>
-            <specular>0.05 0.05 0.05 1</specular>
-          </material>
-        </visual>
-      </link>
-
       <link name='seg3_extension_service_rack_d'>
         <pose>1.800000000 19.980000000 1.150000000 0.000000000 0.000000000 3.141592654</pose>
         <collision name='collision'>
@@ -592,30 +576,6 @@
             <ambient>0.28 0.31 0.35 1</ambient>
             <diffuse>0.36 0.40 0.44 1</diffuse>
             <specular>0.05 0.05 0.05 1</specular>
-          </material>
-        </visual>
-      </link>
-
-      <link name='seg3_extension_crate_stack_c'>
-        <pose>6.900000000 14.860000000 0.600000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='base_collision'>
-          <geometry><box><size>1.10 0.85 1.20</size></box></geometry>
-        </collision>
-        <visual name='base_visual'>
-          <geometry><box><size>1.10 0.85 1.20</size></box></geometry>
-          <material>
-            <ambient>0.45 0.34 0.22 1</ambient>
-            <diffuse>0.56 0.42 0.28 1</diffuse>
-            <specular>0.05 0.05 0.05 1</specular>
-          </material>
-        </visual>
-        <visual name='top_visual'>
-          <pose>0.000000000 0.000000000 0.850000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><box><size>0.75 0.58 0.50</size></box></geometry>
-          <material>
-            <ambient>0.64 0.56 0.34 1</ambient>
-            <diffuse>0.74 0.64 0.40 1</diffuse>
-            <specular>0.04 0.04 0.04 1</specular>
           </material>
         </visual>
       </link>
@@ -644,72 +604,6 @@
         </visual>
       </link>
 
-      <link name='seg3_extension_drum_cluster_c'>
-        <pose>-1.400000000 19.850000000 0.000000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='drum_a_collision'>
-          <pose>0.000000000 0.000000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-        </collision>
-        <collision name='drum_b_collision'>
-          <pose>0.560000000 0.180000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-        </collision>
-        <visual name='drum_a_visual'>
-          <pose>0.000000000 0.000000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-          <material><ambient>0.18 0.42 0.78 1</ambient><diffuse>0.24 0.53 0.92 1</diffuse><specular>0.06 0.06 0.06 1</specular></material>
-        </visual>
-        <visual name='drum_b_visual'>
-          <pose>0.560000000 0.180000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-          <material><ambient>0.72 0.22 0.16 1</ambient><diffuse>0.84 0.28 0.20 1</diffuse><specular>0.06 0.06 0.06 1</specular></material>
-        </visual>
-      </link>
-
-      <link name='seg3_extension_drum_cluster_d'>
-        <pose>108.600000000 19.920000000 0.000000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='drum_a_collision'>
-          <pose>0.000000000 0.000000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-        </collision>
-        <collision name='drum_b_collision'>
-          <pose>0.520000000 -0.160000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-        </collision>
-        <visual name='drum_a_visual'>
-          <pose>0.000000000 0.000000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-          <material><ambient>0.16 0.56 0.20 1</ambient><diffuse>0.22 0.70 0.28 1</diffuse><specular>0.06 0.06 0.06 1</specular></material>
-        </visual>
-        <visual name='drum_b_visual'>
-          <pose>0.520000000 -0.160000000 0.450000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><cylinder><radius>0.22</radius><length>0.90</length></cylinder></geometry>
-          <material><ambient>0.72 0.62 0.14 1</ambient><diffuse>0.84 0.74 0.20 1</diffuse><specular>0.06 0.06 0.06 1</specular></material>
-        </visual>
-      </link>
-
-      <link name='seg3_extension_tool_case_f'>
-        <pose>-9.200000000 19.980000000 0.270000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='collision'>
-          <geometry><box><size>0.80 0.46 0.54</size></box></geometry>
-        </collision>
-        <visual name='visual'>
-          <geometry><box><size>0.80 0.46 0.54</size></box></geometry>
-          <material><ambient>0.88 0.68 0.14 1</ambient><diffuse>0.95 0.77 0.22 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
-        </visual>
-      </link>
-
-      <link name='seg3_extension_tool_case_g'>
-        <pose>102.400000000 14.760000000 0.270000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='collision'>
-          <geometry><box><size>0.82 0.48 0.54</size></box></geometry>
-        </collision>
-        <visual name='visual'>
-          <geometry><box><size>0.82 0.48 0.54</size></box></geometry>
-          <material><ambient>0.90 0.70 0.16 1</ambient><diffuse>0.96 0.79 0.24 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
-        </visual>
-      </link>
-
       <link name='seg3_extension_maintenance_rack_c'>
         <pose>4.900000000 19.960000000 0.950000000 0.000000000 0.000000000 3.141592654</pose>
         <collision name='collision'>
@@ -721,17 +615,6 @@
         </visual>
       </link>
 
-      <link name='seg3_extension_maintenance_rack_d'>
-        <pose>105.600000000 19.980000000 0.950000000 0.000000000 0.000000000 3.141592654</pose>
-        <collision name='collision'>
-          <geometry><box><size>1.36 0.62 1.90</size></box></geometry>
-        </collision>
-        <visual name='visual'>
-          <geometry><box><size>1.36 0.62 1.90</size></box></geometry>
-          <material><ambient>0.34 0.27 0.22 1</ambient><diffuse>0.44 0.35 0.29 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
-        </visual>
-      </link>
-
       <link name='seg3_extension_cable_spool_a'>
         <pose>12.400000000 14.920000000 0.430000000 0.000000000 0.000000000 0.000000000</pose>
         <collision name='collision'>
@@ -740,49 +623,6 @@
         <visual name='visual'>
           <geometry><cylinder><radius>0.42</radius><length>0.58</length></cylinder></geometry>
           <material><ambient>0.58 0.46 0.24 1</ambient><diffuse>0.70 0.56 0.30 1</diffuse><specular>0.04 0.04 0.04 1</specular></material>
-        </visual>
-      </link>
-
-      <link name='seg3_extension_cable_spool_b'>
-        <pose>97.200000000 19.940000000 0.430000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='collision'>
-          <geometry><cylinder><radius>0.42</radius><length>0.58</length></cylinder></geometry>
-        </collision>
-        <visual name='visual'>
-          <geometry><cylinder><radius>0.42</radius><length>0.58</length></cylinder></geometry>
-          <material><ambient>0.60 0.48 0.24 1</ambient><diffuse>0.71 0.58 0.31 1</diffuse><specular>0.04 0.04 0.04 1</specular></material>
-        </visual>
-      </link>
-
-      <link name='seg3_extension_crate_stack_e'>
-        <pose>111.900000000 14.860000000 0.610000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='base_collision'>
-          <geometry><box><size>1.05 0.82 1.22</size></box></geometry>
-        </collision>
-        <visual name='base_visual'>
-          <geometry><box><size>1.05 0.82 1.22</size></box></geometry>
-          <material><ambient>0.44 0.34 0.22 1</ambient><diffuse>0.55 0.42 0.28 1</diffuse><specular>0.04 0.04 0.04 1</specular></material>
-        </visual>
-        <visual name='top_visual'>
-          <pose>0.000000000 0.000000000 0.820000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><box><size>0.72 0.52 0.46</size></box></geometry>
-          <material><ambient>0.67 0.58 0.36 1</ambient><diffuse>0.77 0.67 0.44 1</diffuse><specular>0.04 0.04 0.04 1</specular></material>
-        </visual>
-      </link>
-
-      <link name='seg3_extension_crate_stack_f'>
-        <pose>100.100000000 14.900000000 0.600000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='base_collision'>
-          <geometry><box><size>0.98 0.78 1.18</size></box></geometry>
-        </collision>
-        <visual name='base_visual'>
-          <geometry><box><size>0.98 0.78 1.18</size></box></geometry>
-          <material><ambient>0.43 0.33 0.21 1</ambient><diffuse>0.53 0.41 0.27 1</diffuse><specular>0.04 0.04 0.04 1</specular></material>
-        </visual>
-        <visual name='top_visual'>
-          <pose>0.000000000 0.000000000 0.790000000 0.000000000 0.000000000 0.000000000</pose>
-          <geometry><box><size>0.68 0.46 0.42</size></box></geometry>
-          <material><ambient>0.66 0.56 0.34 1</ambient><diffuse>0.76 0.65 0.41 1</diffuse><specular>0.04 0.04 0.04 1</specular></material>
         </visual>
       </link>
 
@@ -2432,28 +2272,6 @@
         </visual>
       </link>
 
-      <link name='crate_stack_mid_c'>
-        <pose>75.600000000 20.590000000 0.580000000 0.000000000 0.000000000 -0.069813170</pose>
-        <collision name='collision'>
-          <geometry><box><size>1.02 0.56 1.16</size></box></geometry>
-        </collision>
-        <visual name='lower_crate'>
-          <pose>0 0 -0.22 0 0 0</pose>
-          <geometry><box><size>1.02 0.56 0.72</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/WoodPallet</name></script></material>
-        </visual>
-        <visual name='upper_crate'>
-          <pose>0.10 0.01 0.34 0 0 0</pose>
-          <geometry><box><size>0.70 0.46 0.38</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
-        </visual>
-        <visual name='strap'>
-          <pose>0.06 0 0.08 0 0 0</pose>
-          <geometry><box><size>0.08 0.58 0.92</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-      </link>
-
       <link name='crate_tower_mid_n'>
         <pose>81.900000000 20.520000000 0.720000000 0.000000000 0.000000000 -0.034906585</pose>
         <collision name='collision'>
@@ -2879,72 +2697,6 @@
         </visual>
       </link>
 
-      <link name='supply_crate_c'>
-        <pose>119.000000000 20.186664873 0.410000000 0.000000000 0.000000000 -0.261799388</pose>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>0.84 0.58 0.72</size>
-            </box>
-          </geometry>
-        </collision>
-        <visual name='body'>
-          <geometry>
-            <box>
-              <size>0.84 0.58 0.72</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/WoodPallet</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='trim_top'>
-          <pose>0 0 0.33 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.86 0.60 0.06</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='strap_left'>
-          <pose>0 -0.25 0 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.76 0.04 0.60</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/FlatBlack</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='strap_right'>
-          <pose>0 0.25 0 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.76 0.04 0.60</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/FlatBlack</name>
-            </script>
-          </material>
-        </visual>
-      </link>
-
       <link name='tool_case_c'>
         <pose>61.008742812 28.686664873 0.420000000 0.000000000 0.000000000 0.209439510</pose>
         <collision name='collision'>
@@ -3077,82 +2829,6 @@
         </visual>
       </link>
 
-      <link name='supply_crate_e'>
-        <pose>40.858742812 14.536664873 0.370000000 0.000000000 0.000000000 0.087266463</pose>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>0.74 0.46 0.64</size>
-            </box>
-          </geometry>
-        </collision>
-        <visual name='body'>
-          <geometry>
-            <box>
-              <size>0.74 0.46 0.64</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/WoodPallet</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='top_cap'>
-          <pose>0 0 0.29 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.76 0.48 0.05</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
-          </material>
-        </visual>
-      </link>
-
-      <link name='supply_crate_f'>
-        <pose>41.598742812 14.816664873 0.300000000 0.000000000 0.000000000 -0.174532925</pose>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>0.56 0.40 0.50</size>
-            </box>
-          </geometry>
-        </collision>
-        <visual name='body'>
-          <geometry>
-            <box>
-              <size>0.56 0.40 0.50</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/WoodPallet</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='strap'>
-          <pose>0 0 0.01 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.58 0.05 0.30</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/FlatBlack</name>
-            </script>
-          </material>
-        </visual>
-      </link>
-
       <link name='drum_a'>
         <pose>42.458742812 14.446664873 0.310000000 0.000000000 0.000000000 0.000000000</pose>
         <collision name='collision'>
@@ -3197,98 +2873,6 @@
             <cylinder>
               <radius>0.20</radius>
               <length>0.03</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/DarkGrey</name>
-            </script>
-          </material>
-        </visual>
-      </link>
-
-      <link name='tool_case_d'>
-        <pose>76.558742812 20.196664873 0.330000000 0.000000000 0.000000000 -0.122173048</pose>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>0.80 0.42 0.56</size>
-            </box>
-          </geometry>
-        </collision>
-        <visual name='body'>
-          <geometry>
-            <box>
-              <size>0.80 0.42 0.56</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/PaintedWall</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='lid'>
-          <pose>0 0 0.24 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.82 0.44 0.05</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/DarkGrey</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='handle'>
-          <pose>0.31 0 0.04 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.05 0.16 0.12</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/FlatBlack</name>
-            </script>
-          </material>
-        </visual>
-      </link>
-
-      <link name='drum_b'>
-        <pose>77.338742812 20.346664873 0.290000000 0.000000000 0.000000000 0.000000000</pose>
-        <collision name='collision'>
-          <geometry>
-            <cylinder>
-              <radius>0.16</radius>
-              <length>0.58</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name='body'>
-          <geometry>
-            <cylinder>
-              <radius>0.16</radius>
-              <length>0.58</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.34 0.18 0.10 1</ambient>
-            <diffuse>0.44 0.24 0.12 1</diffuse>
-            <specular>0.08 0.08 0.08 1</specular>
-          </material>
-        </visual>
-        <visual name='band'>
-          <pose>0 0 0 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.18</radius>
-              <length>0.05</length>
             </cylinder>
           </geometry>
           <material>
@@ -4020,72 +3604,6 @@
         </visual>
       </link>
 
-      <link name='tool_case_tail_a'>
-        <pose>134.600000000 20.540000000 0.420000000 0.000000000 0.000000000 -0.122173048</pose>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>0.92 0.52 0.74</size>
-            </box>
-          </geometry>
-        </collision>
-        <visual name='body'>
-          <geometry>
-            <box>
-              <size>0.92 0.52 0.74</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/PaintedWall</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='lid'>
-          <pose>0 0 0.31 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.94 0.54 0.06</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/DarkGrey</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='handle'>
-          <pose>0.36 0 0.08 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.05 0.18 0.18</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/FlatBlack</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='warning_mark'>
-          <pose>0 0.265 0 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.38 0.02 0.20</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Orange</name>
-            </script>
-          </material>
-        </visual>
-      </link>
-
       <link name='supply_crate_tail_b'>
         <pose>142.400000000 14.320000000 0.470000000 0.000000000 0.000000000 0.087266463</pose>
         <collision name='collision'>
@@ -4221,52 +3739,11 @@
     </model>
 
     <!-- Vehicle cue in the newly added pre-bend tunnel segment. -->
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_extension_prebend_b</name>
-      <pose>-2.600000000 19.520000000 0.020000000 0.000000000 0.000000000 3.141592654</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_extension_prebend_c</name>
-      <pose>11.600000000 14.520000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://forklift</uri>
-      <name>forklift_extension_prebend_a</name>
-      <pose>8.600000000 19.520000000 0.020000000 0.000000000 0.000000000 3.141592654</pose>
-      <static>true</static>
-    </include>
 
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_extension_prebend_a</name>
       <pose>4.200000000 14.420000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_extension_junction_a</name>
-      <pose>99.600000000 19.520000000 0.020000000 0.000000000 0.000000000 3.141592654</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_extension_junction_b</name>
-      <pose>113.600000000 14.420000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://forklift</uri>
-      <name>forklift_extension_junction_a</name>
-      <pose>112.800000000 19.500000000 0.020000000 0.000000000 0.000000000 3.141592654</pose>
       <static>true</static>
     </include>
 
@@ -4278,34 +3755,10 @@
     </include>
 
     <include>
-      <uri>model://pickup</uri>
-      <name>pickup_extension_prebend_a</name>
-      <pose>-5.400000000 19.520000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
-      <scale>0.66 0.66 0.66</scale>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_main_a</name>
-      <pose>64.800000000 19.620000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
-      <scale>0.78 0.78 0.78</scale>
-      <static>true</static>
-    </include>
-
-    <include>
       <uri>model://forklift</uri>
       <name>forklift_main_b</name>
       <pose>68.200000000 15.120000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
       <scale>0.58 0.58 0.58</scale>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_main_c</name>
-      <pose>76.200000000 15.160000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
-      <scale>0.74 0.74 0.74</scale>
       <static>true</static>
     </include>
 
@@ -4320,22 +3773,6 @@
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_main_c</name>
       <pose>58.800000000 15.200000000 0.030000000 0.000000000 0.000000000 0.174532925</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://forklift</uri>
-      <name>forklift_main_c</name>
-      <pose>46.200000000 15.180000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
-      <scale>0.56 0.56 0.56</scale>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_main_d</name>
-      <pose>133.400000000 15.220000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
-      <scale>0.72 0.72 0.72</scale>
       <static>true</static>
     </include>
 
@@ -4363,13 +3800,6 @@
     </include>
 
     <!-- Extra clutter for the extended tail section (x > 120). -->
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_tail_f</name>
-      <pose>153.800000000 20.220000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
-      <scale>0.70 0.70 0.70</scale>
-      <static>true</static>
-    </include>
 
     <include>
       <uri>model://forklift</uri>

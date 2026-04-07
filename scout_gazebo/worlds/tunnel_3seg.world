@@ -19,14 +19,8 @@
       - semi-transparent roof for top-view figures
       - ceiling point lights for indoor visibility
     -->
-
-
     <include>
       <uri>model://sun</uri>
-    </include>
-
-    <include>
-      <uri>model://ground_plane</uri>
     </include>
 
     <gravity>0 0 -9.8</gravity>
@@ -43,160 +37,31 @@
       <real_time_update_rate>1000</real_time_update_rate>
     </physics>
 
-      <light name='seg1_light_a' type='spot'>
-        <pose>-4 0 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
-      <light name='seg1_light_b' type='spot'>
-        <pose>8 0 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
-      <light name='seg2_light_a' type='spot'>
-        <pose>15.552914271 5.795554958 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
-      <light name='seg2_light_b' type='spot'>
-        <pose>17.105828541 11.591109916 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
-      <light name='seg3_light_1' type='spot'>
-        <pose>43.658742812 17.386664873 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
-      <light name='seg3_light_1b' type='spot'>
-        <pose>68.658742812 17.386664873 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
-      <light name='seg3_light_2' type='spot'>
-        <pose>93.658742812 17.386664873 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
-      <light name='seg3_light_0' type='spot'>
-        <pose>28.658742812 17.386664873 2.85 0 0 0</pose>
-        <direction>0 0 -1</direction>
-        <diffuse>0.60 0.60 0.56 1</diffuse>
-        <specular>0.03 0.03 0.03 1</specular>
-        <attenuation>
-          <range>15</range>
-          <constant>0.65</constant>
-          <linear>0.05</linear>
-          <quadratic>0.004</quadratic>
-        </attenuation>
-        <spot>
-          <inner_angle>0.30</inner_angle>
-          <outer_angle>0.55</outer_angle>
-          <falloff>0.45</falloff>
-        </spot>
-        <cast_shadows>1</cast_shadows>
-      </light>
-
     <model name='three_segment_tunnel_geometry'>
       <static>1</static>
+
+      <link name='global_background_floor'>
+        <pose>0 0 -0.025 0 0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>10000 10000 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>10000 10000 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.34 0.39 0.46 1</ambient>
+            <diffuse>0.40 0.46 0.54 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
 
       <link name='tunnel_floor'>
         <pose>0 0 0 0 0 0</pose>
@@ -441,6 +306,7 @@
         </collision>
         <visual name='visual'>
           <geometry><box><size>1.00 0.35 0.12</size></box></geometry>
+          <transparency>1.0</transparency>
           <material>
             <ambient>0.68 0.70 0.74 1</ambient>
             <diffuse>0.72 0.74 0.78 1</diffuse>
@@ -1081,12 +947,12 @@
       </link>
 
       <link name='seg3_top_wall_ext_right'>
-        <pose>189.629371406 21.161664873 1.750000000 0.000000000 0.000000000 0.000000000</pose>
+        <pose>191.029371406 21.161664873 1.750000000 0.000000000 0.000000000 0.000000000</pose>
         <collision name='collision'>
-          <geometry><box><size>38.058742812 0.55 3.5</size></box></geometry>
+          <geometry><box><size>35.258742812 0.55 3.5</size></box></geometry>
         </collision>
         <visual name='visual'>
-          <geometry><box><size>38.058742812 0.55 3.5</size></box></geometry>
+          <geometry><box><size>35.258742812 0.55 3.5</size></box></geometry>
           <material>
             <ambient>0.86 0.86 0.82 1</ambient>
             <diffuse>0.90 0.90 0.86 1</diffuse>
@@ -1522,7 +1388,7 @@
               <height>0.25</height>
             </polyline>
           </geometry>
-          <transparency>0.65</transparency>
+          <transparency>1.0</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -1555,7 +1421,7 @@
         </collision>
         <visual name='visual'>
           <geometry><box><size>7.5 12.0 0.25</size></box></geometry>
-          <transparency>0.65</transparency>
+          <transparency>1.0</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -1631,7 +1497,7 @@
         </collision>
         <visual name='visual'>
           <geometry><box><size>7.5 12.0 0.25</size></box></geometry>
-          <transparency>0.65</transparency>
+          <transparency>1.0</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -1694,7 +1560,7 @@
           <geometry>
             <polyline>
               <point>164.714210548 20.886664873</point>
-              <point>170.600000001 20.886664873</point>
+              <point>173.400000001 20.886664873</point>
               <point>166.293911087 23.372786467</point>
               <height>0.06</height>
             </polyline>
@@ -1704,7 +1570,7 @@
           <geometry>
             <polyline>
               <point>164.714210548 20.886664873</point>
-              <point>170.600000001 20.886664873</point>
+              <point>173.400000001 20.886664873</point>
               <point>166.293911087 23.372786467</point>
               <height>0.06</height>
             </polyline>
@@ -1738,7 +1604,7 @@
           <geometry>
             <polyline>
               <point>164.858548115 21.136664873</point>
-              <point>170.600000001 21.136664873</point>
+              <point>173.400000001 21.136664873</point>
               <point>166.077404736 23.747786467</point>
               <height>0.25</height>
             </polyline>
@@ -1748,12 +1614,12 @@
           <geometry>
             <polyline>
               <point>164.858548115 21.136664873</point>
-              <point>170.600000001 21.136664873</point>
+              <point>173.400000001 21.136664873</point>
               <point>166.077404736 23.747786467</point>
               <height>0.25</height>
             </polyline>
           </geometry>
-          <transparency>0.65</transparency>
+          <transparency>1.0</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -1769,7 +1635,7 @@
         </collision>
         <visual name='visual'>
           <geometry><box><size>10.65 7.5 0.25</size></box></geometry>
-          <transparency>0.65</transparency>
+          <transparency>1.0</transparency>
           <material>
             <ambient>0.72 0.76 0.82 0.0</ambient>
             <diffuse>0.78 0.82 0.88 0.0</diffuse>
@@ -1823,336 +1689,6 @@
         </visual>
       </link>
 
-      <link name='ceiling_fixtures'>
-        <pose>0 0 0 0 0 0</pose>
-        <visual name='fixture_1_plate'>
-          <pose>-4 0 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_1_stem'>
-          <pose>-4 0 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_1_housing'>
-          <pose>-4 0 3.25 0 0 0</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_1_diffuser'>
-          <pose>-4 0 3.17 0 0 0</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_1_guard_l'>
-          <pose>-4 0.11 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_1_guard_r'>
-          <pose>-4 -0.11 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_1_guard_f'>
-          <pose>-3.30 0 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_1_guard_b'>
-          <pose>-4.70 0 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-
-        <visual name='fixture_2_plate'>
-          <pose>8 0 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_2_stem'>
-          <pose>8 0 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_2_housing'>
-          <pose>8 0 3.25 0 0 0</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_2_diffuser'>
-          <pose>8 0 3.17 0 0 0</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_2_guard_l'>
-          <pose>8 0.11 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_2_guard_r'>
-          <pose>8 -0.11 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_2_guard_f'>
-          <pose>8.70 0 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_2_guard_b'>
-          <pose>7.30 0 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-
-        <visual name='fixture_3_plate'>
-          <pose>15.552914271 5.795554958 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_3_stem'>
-          <pose>15.552914271 5.795554958 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_3_housing'>
-          <pose>15.552914271 5.795554958 3.25 0 0 1.308996939</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_3_diffuser'>
-          <pose>15.552914271 5.795554958 3.17 0 0 1.308996939</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_3_guard_l'>
-          <pose>15.446647669 6.192147541 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_3_guard_r'>
-          <pose>15.659180873 5.398962375 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_3_guard_f'>
-          <pose>15.734087508 6.471703886 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_3_guard_b'>
-          <pose>15.371741034 5.11940603 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-
-        <visual name='fixture_4_plate'>
-          <pose>17.105828541 11.591109916 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4_stem'>
-          <pose>17.105828541 11.591109916 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4_housing'>
-          <pose>17.105828541 11.591109916 3.25 0 0 1.308996939</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_4_diffuser'>
-          <pose>17.105828541 11.591109916 3.17 0 0 1.308996939</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_4_guard_l'>
-          <pose>16.999561939 11.987702499 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4_guard_r'>
-          <pose>17.212095143 11.194517333 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4_guard_f'>
-          <pose>17.287001778 12.267258844 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4_guard_b'>
-          <pose>16.924655304 10.914960988 3.20 0 0 1.308996939</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-
-        <visual name='fixture_5_plate'>
-          <pose>43.658742812 17.386664873 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5_stem'>
-          <pose>43.658742812 17.386664873 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5_housing'>
-          <pose>43.658742812 17.386664873 3.25 0 0 0</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_5_diffuser'>
-          <pose>43.658742812 17.386664873 3.17 0 0 0</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_5_guard_l'>
-          <pose>43.658742812 17.496664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5_guard_r'>
-          <pose>43.658742812 17.276664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5_guard_f'>
-          <pose>44.358742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5_guard_b'>
-          <pose>42.958742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-
-        <visual name='fixture_5b_plate'>
-          <pose>68.658742812 17.386664873 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5b_stem'>
-          <pose>68.658742812 17.386664873 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5b_housing'>
-          <pose>68.658742812 17.386664873 3.25 0 0 0</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_5b_diffuser'>
-          <pose>68.658742812 17.386664873 3.17 0 0 0</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_5b_guard_l'>
-          <pose>68.658742812 17.496664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5b_guard_r'>
-          <pose>68.658742812 17.276664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5b_guard_f'>
-          <pose>69.358742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_5b_guard_b'>
-          <pose>67.958742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-
-        <visual name='fixture_6_plate'>
-          <pose>93.658742812 17.386664873 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_6_stem'>
-          <pose>93.658742812 17.386664873 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_6_housing'>
-          <pose>93.658742812 17.386664873 3.25 0 0 0</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_6_diffuser'>
-          <pose>93.658742812 17.386664873 3.17 0 0 0</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_6_guard_l'>
-          <pose>93.658742812 17.496664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_6_guard_r'>
-          <pose>93.658742812 17.276664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_6_guard_f'>
-          <pose>94.358742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_6_guard_b'>
-          <pose>92.958742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-
-        <visual name='fixture_4b_plate'>
-          <pose>28.658742812 17.386664873 3.43 0 0 0</pose>
-          <geometry><box><size>0.20 0.20 0.04</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4b_stem'>
-          <pose>28.658742812 17.386664873 3.34 0 0 0</pose>
-          <geometry><cylinder><radius>0.03</radius><length>0.12</length></cylinder></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4b_housing'>
-          <pose>28.658742812 17.386664873 3.25 0 0 0</pose>
-          <geometry><box><size>0.80 0.26 0.12</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
-        </visual>
-        <visual name='fixture_4b_diffuser'>
-          <pose>28.658742812 17.386664873 3.17 0 0 0</pose>
-          <geometry><box><size>0.50 0.12 0.05</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/YellowGlow</name></script></material>
-        </visual>
-        <visual name='fixture_4b_guard_l'>
-          <pose>28.658742812 17.496664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4b_guard_r'>
-          <pose>28.658742812 17.276664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.64 0.02 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4b_guard_f'>
-          <pose>29.358742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-        <visual name='fixture_4b_guard_b'>
-          <pose>27.958742812 17.386664873 3.20 0 0 0</pose>
-          <geometry><box><size>0.02 0.20 0.08</size></box></geometry>
-          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/FlatBlack</name></script></material>
-        </visual>
-      </link>
 
       <!-- Additional structural features concentrated between the two side junctions
            so the long middle section has stronger geometry for perception. -->
@@ -2686,72 +2222,6 @@
           <geometry>
             <box>
               <size>0.44 0.02 0.24</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Orange</name>
-            </script>
-          </material>
-        </visual>
-      </link>
-
-      <link name='tool_case_c'>
-        <pose>61.008742812 28.686664873 0.420000000 0.000000000 0.000000000 0.209439510</pose>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>0.92 0.52 0.74</size>
-            </box>
-          </geometry>
-        </collision>
-        <visual name='body'>
-          <geometry>
-            <box>
-              <size>0.92 0.52 0.74</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/PaintedWall</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='lid'>
-          <pose>0 0 0.31 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.94 0.54 0.06</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/DarkGrey</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='handle'>
-          <pose>0.36 0 0.08 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.05 0.18 0.18</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/FlatBlack</name>
-            </script>
-          </material>
-        </visual>
-        <visual name='warning_mark'>
-          <pose>0 0.265 0 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.38 0.02 0.20</size>
             </box>
           </geometry>
           <material>
@@ -3743,21 +3213,21 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_extension_prebend_a</name>
-      <pose>4.200000000 14.420000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>4.200000000 14.580000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_extension_junction_b</name>
-      <pose>107.000000000 14.420000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>107.000000000 14.720000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://forklift</uri>
       <name>forklift_main_b</name>
-      <pose>68.200000000 15.120000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
+      <pose>68.200000000 15.380000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
       <scale>0.58 0.58 0.58</scale>
       <static>true</static>
     </include>
@@ -3765,21 +3235,21 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_main_b</name>
-      <pose>29.800000000 19.180000000 0.030000000 0.000000000 0.000000000 -0.139626340</pose>
+      <pose>29.800000000 19.020000000 0.030000000 0.000000000 0.000000000 -0.139626340</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_main_c</name>
-      <pose>58.800000000 15.200000000 0.030000000 0.000000000 0.000000000 0.174532925</pose>
+      <pose>58.800000000 15.320000000 0.030000000 0.000000000 0.000000000 0.174532925</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://pickup</uri>
       <name>pickup_main_e</name>
-      <pose>35.800000000 19.600000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>35.800000000 19.240000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
       <scale>0.70 0.70 0.70</scale>
       <static>true</static>
     </include>
@@ -3787,7 +3257,7 @@
     <include>
       <uri>model://forklift</uri>
       <name>forklift_main_d</name>
-      <pose>145.600000000 19.600000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
+      <pose>145.600000000 19.240000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
       <scale>0.56 0.56 0.56</scale>
       <static>true</static>
     </include>
@@ -3795,7 +3265,7 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_main_d</name>
-      <pose>139.400000000 19.080000000 0.030000000 0.000000000 0.000000000 0.122173048</pose>
+      <pose>139.400000000 18.920000000 0.030000000 0.000000000 0.000000000 0.122173048</pose>
       <static>true</static>
     </include>
 
@@ -3804,7 +3274,7 @@
     <include>
       <uri>model://forklift</uri>
       <name>forklift_tail_g</name>
-      <pose>158.600000000 14.220000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
+      <pose>158.600000000 14.820000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
       <scale>0.54 0.54 0.54</scale>
       <static>true</static>
     </include>
@@ -3812,14 +3282,14 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_tail_h</name>
-      <pose>163.400000000 20.180000000 0.030000000 0.000000000 0.000000000 0.122173048</pose>
+      <pose>163.400000000 19.820000000 0.030000000 0.000000000 0.000000000 0.122173048</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://pickup</uri>
       <name>pickup_tail_i</name>
-      <pose>169.200000000 14.260000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>169.200000000 14.860000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
       <scale>0.72 0.72 0.72</scale>
       <static>true</static>
     </include>
@@ -3827,14 +3297,14 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_tail_j</name>
-      <pose>175.600000000 20.240000000 0.030000000 0.000000000 0.000000000 -0.209439510</pose>
+      <pose>175.600000000 19.840000000 0.030000000 0.000000000 0.000000000 -0.209439510</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://forklift</uri>
       <name>forklift_tail_k</name>
-      <pose>181.800000000 14.220000000 0.030000000 0.000000000 0.000000000 -1.570796327</pose>
+      <pose>181.800000000 14.820000000 0.030000000 0.000000000 0.000000000 -1.570796327</pose>
       <scale>0.56 0.56 0.56</scale>
       <static>true</static>
     </include>
@@ -3842,7 +3312,7 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_tail_l</name>
-      <pose>188.400000000 20.220000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
+      <pose>188.400000000 19.820000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
       <scale>0.74 0.74 0.74</scale>
       <static>true</static>
     </include>
@@ -3850,14 +3320,14 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_tail_m</name>
-      <pose>195.200000000 14.260000000 0.030000000 0.000000000 0.000000000 0.174532925</pose>
+      <pose>195.200000000 14.760000000 0.030000000 0.000000000 0.000000000 0.174532925</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://forklift</uri>
       <name>forklift_tail_n</name>
-      <pose>201.400000000 20.180000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
+      <pose>201.400000000 19.780000000 0.030000000 0.000000000 0.000000000 1.570796327</pose>
       <scale>0.52 0.52 0.52</scale>
       <static>true</static>
     </include>
@@ -3865,7 +3335,7 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_tail_o</name>
-      <pose>206.200000000 14.240000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>206.200000000 14.840000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
       <scale>0.68 0.68 0.68</scale>
       <static>true</static>
     </include>

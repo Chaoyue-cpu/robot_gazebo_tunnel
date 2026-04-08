@@ -54,6 +54,7 @@ class TunnelCenterlineFollower:
         self.speed_burst_period = float(rospy.get_param("~speed_burst_period", 9.0))
         self.segment_transition_slowdown = float(rospy.get_param("~segment_transition_slowdown", 0.20))
         self.segment_transition_window = float(rospy.get_param("~segment_transition_window", 6.0))
+        self.start_delay = float(rospy.get_param("~start_delay", 0.0))
 
         self.cmd_pub = rospy.Publisher(self.cmd_vel_topic, Twist, queue_size=1)
         self.odom_sub = rospy.Subscriber(self.odom_topic, Odometry, self.odom_callback, queue_size=1)
@@ -62,10 +63,15 @@ class TunnelCenterlineFollower:
         self.current_linear_cmd = 0.0
         self.control_dt = 1.0 / max(self.control_rate, 1e-3)
         self.progress_s = 0.0
+        self.start_time = rospy.get_time()
         self.total_length, self.segment_lengths = self.build_path_cache()
 
         rospy.on_shutdown(self.stop_robot)
-        rospy.loginfo("Tunnel centerline follower ready, path length = %.2f m", self.total_length)
+        rospy.loginfo(
+            "Tunnel centerline follower ready, path length = %.2f m, start_delay = %.2f s",
+            self.total_length,
+            self.start_delay,
+        )
 
     def build_path_cache(self):
         segment_lengths = []
@@ -177,6 +183,18 @@ class TunnelCenterlineFollower:
                 continue
 
             x, y, yaw = self.current_pose
+            elapsed_time = rospy.get_time() - self.start_time
+            if self.start_delay > 0.0 and elapsed_time < self.start_delay:
+                self.stop_robot()
+                rospy.loginfo_throttle(
+                    1.0,
+                    "Tunnel centerline follower waiting %.1f/%.1f s before motion",
+                    elapsed_time,
+                    self.start_delay,
+                )
+                rate.sleep()
+                continue
+
             projected_s, cross_track_error = self.project_to_path(x, y)
             self.progress_s = max(self.progress_s, projected_s)
 

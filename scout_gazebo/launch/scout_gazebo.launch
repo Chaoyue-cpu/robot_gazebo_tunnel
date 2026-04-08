@@ -10,9 +10,11 @@
     <arg name = "spawn_yaw" default = "0.0" />
     <arg name = "joint_state_gui" default = "true" />
     <arg name = "gazebo_gui" default = "true" />
+    <arg name = "enable_skid_steer" default = "true" />
+    <arg name = "enable_planar_move" default = "true" />
     <env name="GAZEBO_MODEL_PATH" value="$(find scout_gazebo)/models:$(optenv GAZEBO_MODEL_PATH)" />
     <!-- 将 Urdf 文件的内容加载到参数服务器 -->
-    <param name="robot_description" command="$(find xacro)/xacro $(arg model_xacro)" />
+    <param name="robot_description" command="$(find xacro)/xacro $(arg model_xacro) enable_skid_steer:=$(arg enable_skid_steer) enable_planar_move:=$(arg enable_planar_move)" />
     <!-- Launch  the joint state publisher -->
     <node if="$(arg joint_state_gui)" name="joint_state_publisher" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
     <node unless="$(arg joint_state_gui)" name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />

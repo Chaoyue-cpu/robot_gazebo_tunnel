@@ -8,7 +8,7 @@
     a 45 deg vertical FOV, and an 80 m max range to better match a medium-range
     64-line sensor configuration.
   -->
-  <xacro:macro name="OS1-64" params="*origin parent:=base_link name:=velodyne topic:=/velodyne_points organize_cloud:=false hz:=10 lasers:=64 samples:=1024 collision_range:=0.3 min_range:=0.8 max_range:=80.0 noise:=0.005 min_angle:=-${M_PI} max_angle:=${M_PI} gpu:=false">
+  <xacro:macro name="OS1-64" params="*origin parent:=base_link name:=velodyne topic:=/velodyne_points organize_cloud:=false hz:=10 lasers:=64 samples:=1024 collision_range:=0.3 min_range:=0.3 max_range:=80.0 noise:=0.005 min_angle:=-${M_PI} max_angle:=${M_PI} gpu:=false">
 
     <joint name="${name}_base_mount_joint" type="fixed">
       <xacro:insert_block name="origin" />

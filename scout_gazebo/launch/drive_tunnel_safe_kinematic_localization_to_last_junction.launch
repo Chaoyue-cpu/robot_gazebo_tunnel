@@ -1,0 +1,57 @@
+<launch>
+  <arg name="world" default="tunnel_3seg_localization.world" />
+  <arg name="spawn_x" default="-9.37" />
+  <arg name="spawn_y" default="0.0" />
+  <arg name="spawn_z" default="0.10" />
+  <arg name="spawn_yaw" default="0.0" />
+  <arg name="gazebo_gui" default="true" />
+  <arg name="joint_state_gui" default="false" />
+
+  <include file="$(find scout_gazebo)/launch/scout_gazebo.launch">
+    <arg name="world" value="$(arg world)" />
+    <arg name="spawn_x" value="$(arg spawn_x)" />
+    <arg name="spawn_y" value="$(arg spawn_y)" />
+    <arg name="spawn_z" value="$(arg spawn_z)" />
+    <arg name="spawn_yaw" value="$(arg spawn_yaw)" />
+    <arg name="gazebo_gui" value="$(arg gazebo_gui)" />
+    <arg name="joint_state_gui" value="$(arg joint_state_gui)" />
+    <arg name="enable_skid_steer" value="false" />
+    <arg name="enable_planar_move" value="false" />
+  </include>
+
+  <node pkg="scout_gazebo"
+        type="drive_tunnel_safe_kinematic.py"
+        name="drive_tunnel_safe_kinematic_localization_to_last_junction"
+        output="screen">
+    <param name="model_name" value="scout" />
+    <param name="odom_topic" value="/odom" />
+    <param name="cmd_vel_topic" value="/cmd_vel" />
+    <param name="odom_frame" value="odom" />
+    <param name="base_frame" value="base_link" />
+    <param name="world_frame" value="world" />
+    <param name="control_rate" value="20.0" />
+    <param name="start_delay" value="8.0" />
+    <param name="linear_speed" value="0.35" />
+    <param name="end_slowdown_distance" value="4.0" />
+    <param name="min_end_speed" value="0.08" />
+
+    <rosparam param="waypoints">
+      [[-10.0, 0.0],
+       [14.0, 0.0],
+       [14.25, 0.92],
+       [14.71, 2.65],
+       [15.17, 4.38],
+       [15.70, 6.33],
+       [16.23, 8.33],
+       [16.76, 10.33],
+       [17.28, 12.28],
+       [17.81, 14.28],
+       [18.27, 16.01],
+       [18.658742812, 17.386664873],
+       [60.0, 17.386664873],
+       [92.0, 17.386664873],
+       [123.0, 17.386664873],
+       [175.158742812, 17.386664873]]
+    </rosparam>
+  </node>
+</launch>

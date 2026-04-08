@@ -22,6 +22,10 @@
     <xacro:property name="gpu" value="$(arg gpu)" />
     <xacro:arg name="organize_cloud" default="true"/>
     <xacro:property name="organize_cloud" value="$(arg organize_cloud)" />
+    <xacro:arg name="enable_skid_steer" default="true"/>
+    <xacro:property name="enable_skid_steer" value="$(arg enable_skid_steer)" />
+    <xacro:arg name="enable_planar_move" default="true"/>
+    <xacro:property name="enable_planar_move" value="$(arg enable_planar_move)" />
     
     <material name="black">
         <color rgba="0.0 0.0 0.0 1.0" />

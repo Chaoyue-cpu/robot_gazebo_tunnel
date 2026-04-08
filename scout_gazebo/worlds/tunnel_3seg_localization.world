@@ -359,6 +359,51 @@
         </visual>
       </link>
 
+      <link name='seg1_to_seg2_left_corner_fill'>
+        <pose>11.223640835 4.009189000 1.750000000 0.000000000 0.000000000 1.548590713</pose>
+        <collision name='collision'>
+          <geometry><box><size>0.47 0.55 3.5</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.47 0.55 3.5</size></box></geometry>
+          <material>
+            <ambient>0.86 0.86 0.82 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='seg1_to_seg2_right_corner_fill'>
+        <pose>16.854004666 -3.719411500 1.750000000 0.000000000 0.000000000 0.654498530</pose>
+        <collision name='collision'>
+          <geometry><box><size>0.20 0.55 3.5</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.20 0.55 3.5</size></box></geometry>
+          <material>
+            <ambient>0.86 0.86 0.82 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <link name='seg1_start_end_wall'>
+        <pose>-10.000000000 0.000000000 1.750000000 0.000000000 0.000000000 0.000000000</pose>
+        <collision name='collision'>
+          <geometry><box><size>0.55 7.55 3.5</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.55 7.55 3.5</size></box></geometry>
+          <material>
+            <ambient>0.86 0.86 0.82 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+
       <link name='seg3_top_wall_extension_prebend'>
         <pose>2.267962646 21.161664873 1.750000000 0 0 0</pose>
         <collision name='collision'>
@@ -4587,13 +4632,6 @@
 
     <!-- Vehicle cue in the newly added pre-bend tunnel segment. -->
     <include>
-      <uri>model://pickup</uri>
-      <name>pickup_extension_prebend_b</name>
-      <pose>1.800000000 19.280000000 0.020000000 0.000000000 0.000000000 3.141592654</pose>
-      <static>true</static>
-    </include>
-
-    <include>
       <uri>model://forklift</uri>
       <name>forklift_extension_prebend_a</name>
       <pose>8.600000000 19.520000000 0.020000000 0.000000000 0.000000000 3.141592654</pose>
@@ -4631,14 +4669,14 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_extension_local_new_c</name>
-      <pose>104.600000000 14.440000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>104.600000000 14.950000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://pickup</uri>
       <name>pickup_extension_local_new_d</name>
-      <pose>119.400000000 14.460000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>119.400000000 14.980000000 0.020000000 0.000000000 0.000000000 0.000000000</pose>
       <static>true</static>
     </include>
 
@@ -4653,7 +4691,7 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_main_a</name>
-      <pose>64.800000000 19.620000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>62.900000000 19.350000000 0.030000000 0.000000000 0.000000000 -0.052359878</pose>
       <scale>0.78 0.78 0.78</scale>
       <static>true</static>
     </include>
@@ -4671,7 +4709,7 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_main_c</name>
-      <pose>58.800000000 15.200000000 0.030000000 0.000000000 0.000000000 0.174532925</pose>
+      <pose>60.600000000 15.550000000 0.030000000 0.000000000 0.000000000 0.087266463</pose>
       <static>true</static>
     </include>
 
@@ -4718,7 +4756,7 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_tail_f</name>
-      <pose>153.800000000 20.220000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
+      <pose>153.800000000 19.880000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
       <scale>0.70 0.70 0.70</scale>
       <static>true</static>
     </include>
@@ -4727,14 +4765,14 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_tail_h</name>
-      <pose>163.400000000 20.180000000 0.030000000 0.000000000 0.000000000 0.122173048</pose>
+      <pose>163.400000000 19.860000000 0.030000000 0.000000000 0.000000000 0.122173048</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://pickup</uri>
       <name>pickup_tail_i</name>
-      <pose>169.200000000 14.260000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>169.200000000 14.820000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
       <scale>0.72 0.72 0.72</scale>
       <static>true</static>
     </include>
@@ -4757,7 +4795,7 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_tail_l</name>
-      <pose>188.400000000 20.220000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
+      <pose>188.400000000 19.840000000 0.030000000 0.000000000 0.000000000 3.141592654</pose>
       <scale>0.74 0.74 0.74</scale>
       <static>true</static>
     </include>
@@ -4780,19 +4818,11 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_tail_o</name>
-      <pose>206.200000000 14.240000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
+      <pose>206.200000000 14.760000000 0.030000000 0.000000000 0.000000000 0.000000000</pose>
       <scale>0.68 0.68 0.68</scale>
       <static>true</static>
     </include>
     <!-- Localization-only vehicle additions. -->
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_local_a</name>
-      <pose>18.800000000 20.140000000 0.030000000 0 0 3.141592654</pose>
-      <scale>0.68 0.68 0.68</scale>
-      <static>true</static>
-    </include>
-
     <include>
       <uri>model://pickup</uri>
       <name>pickup_local_b</name>
@@ -4804,16 +4834,8 @@
     <include>
       <uri>model://pickup</uri>
       <name>pickup_local_c</name>
-      <pose>83.800000000 20.060000000 0.030000000 0 0 3.141592654</pose>
+      <pose>76.000000000 19.050000000 0.030000000 0 0 3.071779483</pose>
       <scale>0.72 0.72 0.72</scale>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://pickup</uri>
-      <name>pickup_local_d</name>
-      <pose>156.200000000 19.940000000 0.030000000 0 0 3.141592654</pose>
-      <scale>0.70 0.70 0.70</scale>
       <static>true</static>
     </include>
 
@@ -4828,7 +4850,7 @@
     <include>
       <uri>model://forklift</uri>
       <name>forklift_local_b</name>
-      <pose>120.400000000 19.840000000 0.030000000 0 0 -1.570796327</pose>
+      <pose>122.100000000 19.100000000 0.030000000 0 0 -1.396263402</pose>
       <scale>0.56 0.56 0.56</scale>
       <static>true</static>
     </include>
@@ -4836,14 +4858,7 @@
     <include>
       <uri>model://mine_cart_small</uri>
       <name>mine_cart_local_a</name>
-      <pose>70.200000000 20.100000000 0.030000000 0 0 0.244346095</pose>
-      <static>true</static>
-    </include>
-
-    <include>
-      <uri>model://mine_cart_small</uri>
-      <name>mine_cart_local_b</name>
-      <pose>183.800000000 14.900000000 0.030000000 0 0 -0.174532925</pose>
+      <pose>68.600000000 19.200000000 0.030000000 0 0 0.139626340</pose>
       <static>true</static>
     </include>
 

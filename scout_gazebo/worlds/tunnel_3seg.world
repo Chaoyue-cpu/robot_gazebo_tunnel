@@ -238,6 +238,21 @@
         </visual>
       </link>
 
+      <link name='seg1_start_end_wall'>
+        <pose>-10.000000000 0.000000000 1.750000000 0.000000000 0.000000000 0.000000000</pose>
+        <collision name='collision'>
+          <geometry><box><size>0.55 7.55 3.5</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>0.55 7.55 3.5</size></box></geometry>
+          <material>
+            <ambient>0.86 0.86 0.82 1</ambient>
+            <diffuse>0.90 0.90 0.86 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+
       <link name='seg3_bottom_wall_extension_prebend'>
         <pose>1.498904921 13.611664873 1.750000000 0 0 0</pose>
         <collision name='collision'>

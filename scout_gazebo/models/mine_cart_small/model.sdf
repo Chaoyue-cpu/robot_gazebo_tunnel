@@ -3,11 +3,88 @@
   <model name="mine_cart_small">
     <link name="body">
       <pose>0 0 0.39 0 0 0</pose>
-      <collision name="collision">
+      <collision name="bucket_collision">
+        <pose>0 0 0.17 0 0 0</pose>
         <geometry>
           <box>
-            <size>1.95 1.08 0.72</size>
+            <size>1.55 0.88 0.36</size>
           </box>
+        </geometry>
+      </collision>
+      <collision name="front_wall_collision">
+        <pose>0.75 0 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.88 0.50</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="rear_wall_collision">
+        <pose>-0.75 0 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.88 0.50</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="left_wall_collision">
+        <pose>0 0.41 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.47 0.08 0.50</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="right_wall_collision">
+        <pose>0 -0.41 0.41 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.47 0.08 0.50</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="chassis_collision">
+        <pose>0 0 -0.16 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.35 0.62 0.16</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="wheel_fl_collision">
+        <pose>0.55 0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="wheel_fr_collision">
+        <pose>0.55 -0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="wheel_rl_collision">
+        <pose>-0.55 0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="wheel_rr_collision">
+        <pose>-0.55 -0.42 -0.21 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.15</radius>
+            <length>0.10</length>
+          </cylinder>
         </geometry>
       </collision>
       <visual name="bucket">

@@ -34,11 +34,12 @@
     <!-- <xacro:include filename="$(find scout_gazebo)/urdf/camera.xacro" /> -->
     <!-- <xacro:include filename="$(find scout_gazebo)/urdf/sensor_camera.xacro" /> -->
     
-    <!-- D435i RGB-D相机相关 -->
+    <!-- D435i RGB-D相机相关，已禁用
     <xacro:include filename="$(find realsense_ros_gazebo)/xacro/depthcam.xacro"/>
     <xacro:realsense_d435 sensor_name="camera" parent_link="base_link" rate="30.0">
     <origin rpy="0 0 0" xyz="0 0 0.3"/>
     </xacro:realsense_d435>
+    -->
     
     <!-- OS1-64 风格 64 线激光雷达 -->
     <xacro:include filename="$(find scout_gazebo)/urdf/laser_support.xacro" />

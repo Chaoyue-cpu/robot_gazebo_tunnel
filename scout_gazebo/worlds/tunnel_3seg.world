@@ -237,9 +237,10 @@
         </visual>
       </link>
 
-      <!-- Visual-only tunnel centerline projected onto the top surface of the floor.
+      <!-- Centerline markings disabled.
+      Visual-only tunnel centerline projected onto the top surface of the floor.
            The floor has thickness, so the markings are placed just above the inner
-           top face instead of through the floor volume. -->
+           top face instead of through the floor volume.
       <link name='tunnel_centerline_markings'>
         <pose>0 0 0 0 0 0</pose>
         <visual name='seg1_centerline'>
@@ -295,6 +296,7 @@
           </material>
         </visual>
       </link>
+      -->
 
       <!-- Main tunnel walls rebuilt with segmented boxes so the longest section
            can host two true T-junction openings with tighter spacing. -->
